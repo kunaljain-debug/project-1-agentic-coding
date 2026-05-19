@@ -152,6 +152,7 @@ app.post('/api/checkout', async (req, res) => {
       // 1. Create the order
       const newOrder = await tx.order.create({
         data: {
+          sessionId,
           totalAmount,
           items: {
             create: cart.items.map((item) => ({
@@ -186,6 +187,21 @@ app.post('/api/checkout', async (req, res) => {
   } catch (error) {
     console.error(error)
     res.status(500).json({ error: error instanceof Error ? error.message : 'Checkout failed' })
+  }
+})
+
+// Customer Order Route
+app.get('/api/orders/:sessionId', async (req, res) => {
+  const { sessionId } = req.params
+  try {
+    const orders = await prisma.order.findMany({
+      where: { sessionId },
+      include: { items: { include: { product: true } } },
+      orderBy: { createdAt: 'desc' },
+    })
+    res.json(orders)
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to fetch orders' })
   }
 })
 

@@ -310,6 +310,66 @@ a {
   color: #6b7280;
 }
 
+/* My Orders */
+.my-orders-page {
+  color: #111827;
+}
+
+.my-orders-page h1 {
+  margin-bottom: 2rem;
+}
+
+.order-items {
+  padding: 1rem 0;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.order-item:last-child {
+  border-bottom: none;
+}
+
+.order-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 0.25rem;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  font-weight: 500;
+  margin: 0;
+}
+
+.item-qty {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.item-price {
+  font-weight: 600;
+  margin: 0;
+}
+
+.order-footer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f3f4f6;
+  text-align: right;
+  font-size: 1.125rem;
+}
+
 /* Admin */
 .admin-dashboard {
   display: grid;

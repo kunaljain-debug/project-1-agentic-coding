@@ -5,6 +5,7 @@ import ProductList from './pages/ProductList';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
+import MyOrders from './pages/MyOrders';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminLogin from './pages/AdminLogin';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -25,6 +26,7 @@ function App() {
               </div>
               <div className="flex items-center gap-6">
                 <Link to="/" className="text-gray-600 hover:text-indigo-600">Products</Link>
+                <Link to="/orders" className="text-gray-600 hover:text-indigo-600">My Orders</Link>
                 <Link to="/cart" className="text-gray-600 hover:text-indigo-600 flex items-center gap-1">
                   <ShoppingCart size={20} />
                   <span>Cart</span>
@@ -44,6 +46,7 @@ function App() {
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
+            <Route path="/orders" element={<MyOrders />} />
             <Route path="/admin/login" element={<AdminLogin />} />
             <Route 
               path="/admin/*" 
